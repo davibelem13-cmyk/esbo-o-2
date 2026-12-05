@@ -252,6 +252,17 @@ section{padding:1.75rem 0}
 .ib{font-size:1rem;padding:.3rem}
 .nv{padding:.25rem .9rem .35rem;font-size:.8rem;gap:.85rem}
 }
+
+/* onde estamos: mapa que abre o Google Maps */
+.loja{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--ln)}
+.loja .w{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.loja .rotulo{color:#8A5A1E}.loja h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
+.loja .end{color:var(--mu);font-size:1.05rem;margin:0 0 1.4rem;white-space:pre-line}
+.mapa{position:relative;display:block;aspect-ratio:16/10;border-radius:1.25rem;overflow:hidden;background:#F1E2DF;box-shadow:0 18px 40px -22px rgb(74 34 41/.45)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.85)}
+.mapa .pino{position:absolute;left:1rem;bottom:1rem;z-index:2;background:var(--rosa);color:#fff;font-size:.82rem;padding:.45rem .9rem;border-radius:99px}
+.mapa:hover{transform:translateY(-3px)}.mapa{transition:transform .4s}
+@media (max-width:760px){.loja .w{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -319,6 +330,10 @@ section{padding:1.75rem 0}
 <div class="nl"><h2>Receba novidades em primeira mão</h2><p>Lançamentos e condições exclusivas por e-mail.</p>
   <div class="f"><input id="em" type="email" placeholder="Seu e-mail" aria-label="E-mail"><button class="btn" id="nlb">Cadastrar</button></div><p id="nlm" class="ms"></p></div>
 <main class="w"><section><div class="sh"><h2>Andresa Lima no Instagram</h2></div><div class="ig" id="ig"></div></section></main>
+<section class="loja" id="loja" hidden aria-label="Onde estamos"><div class="w">
+  <div><span class="rotulo">Onde estamos</span><h2>Venha conhecer a loja</h2><p class="end" id="endTxt"></p><a class="btn" id="endBtn" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+  <a class="mapa" id="mapa" target="_blank" rel="noopener" aria-label="Abrir o endereço no Google Maps"><span class="pino">&#9679; Toque para abrir no Maps</span></a>
+</div></section>
 <footer><div class="w"><span>© 2026 Andresa Lima Closet. Moda feminina com carinho.</span><span>Compra segura · Pix · Cartão</span></div></footer>
 
 <div class="ov" id="ov"></div>
@@ -526,6 +541,16 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
 /* aparecer suave ao rolar */
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".revela").forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.classList.contains("grade")?[...el.parentElement.children].indexOf(el)*.12:0)+"s";io.observe(el)})})();
+</script>
+<script>
+/* ENDEREÇO DA LOJA: preencher aqui (a seção só aparece quando tiver endereço) */
+const ENDERECO="";
+(()=>{if(!ENDERECO.trim())return;const q=encodeURIComponent(ENDERECO.replace(/\n/g,", "));
+const url="https://www.google.com/maps/search/?api=1&query="+q;
+document.getElementById("endTxt").textContent=ENDERECO;document.getElementById("endBtn").href=url;
+const m=document.getElementById("mapa");m.href=url;
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement("iframe");f.title="Mapa da loja";f.loading="lazy";f.tabIndex=-1;f.src="https://maps.google.com/maps?q="+q+"&z=16&output=embed";m.prepend(f)}},{rootMargin:"400px"});io.observe(m);
+document.getElementById("loja").hidden=false})();
 </script>
 </body>
 </html>
