@@ -255,14 +255,14 @@ section{padding:1.75rem 0}
 
 /* onde estamos: mapa que abre o Google Maps */
 .loja{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--ln)}
-.loja .w{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.loja .w{display:grid;grid-template-columns:1fr auto;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
 .loja .rotulo{color:#8A5A1E}.loja h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
 .loja .end{color:var(--mu);font-size:1.05rem;margin:0 0 1.4rem;white-space:pre-line}
-.mapa{position:relative;display:block;aspect-ratio:16/10;border-radius:1.25rem;overflow:hidden;background:#F1E2DF;box-shadow:0 18px 40px -22px rgb(74 34 41/.45)}
+.mapa{position:relative;display:block;width:min(480px,100%);aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;background:#F1E2DF;box-shadow:0 18px 40px -22px rgb(74 34 41/.45)}
 .mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.85)}
 .mapa .pino{position:absolute;left:1rem;bottom:1rem;z-index:2;background:var(--rosa);color:#fff;font-size:.82rem;padding:.45rem .9rem;border-radius:99px}
 .mapa:hover{transform:translateY(-3px)}.mapa{transition:transform .4s}
-@media (max-width:760px){.loja .w{grid-template-columns:1fr}}
+@media (max-width:760px){.loja .w{grid-template-columns:1fr}.mapa{width:85%;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -543,13 +543,14 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
 document.querySelectorAll(".revela").forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.classList.contains("grade")?[...el.parentElement.children].indexOf(el)*.12:0)+"s";io.observe(el)})})();
 </script>
 <script>
-/* ENDEREÇO DA LOJA: preencher aqui (a seção só aparece quando tiver endereço) */
-const ENDERECO="";
-(()=>{if(!ENDERECO.trim())return;const q=encodeURIComponent(ENDERECO.replace(/\n/g,", "));
+/* LOCAL DA LOJA: coordenadas do link que o David mandou; ENDERECO é o texto opcional */
+const COORD="-8.7556365,-38.9640019",ENDERECO="";
+(()=>{const q=encodeURIComponent(COORD);
 const url="https://www.google.com/maps/search/?api=1&query="+q;
-document.getElementById("endTxt").textContent=ENDERECO;document.getElementById("endBtn").href=url;
+const t=document.getElementById("endTxt");if(ENDERECO.trim())t.textContent=ENDERECO;else t.textContent="Toque no mapa para ver a localização e traçar a rota até a loja.";
+document.getElementById("endBtn").href=url;document.getElementById("endBtn").textContent="Como chegar";
 const m=document.getElementById("mapa");m.href=url;
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement("iframe");f.title="Mapa da loja";f.loading="lazy";f.tabIndex=-1;f.src="https://maps.google.com/maps?q="+q+"&z=16&output=embed";m.prepend(f)}},{rootMargin:"400px"});io.observe(m);
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement("iframe");f.title="Mapa da loja";f.loading="lazy";f.tabIndex=-1;f.src="https://maps.google.com/maps?q="+q+"&z=17&output=embed";m.prepend(f)}},{rootMargin:"400px"});io.observe(m);
 document.getElementById("loja").hidden=false})();
 </script>
 </body>
