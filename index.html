@@ -469,7 +469,7 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   function desenhar(i,forcar){const j=proximo(i);if(j<0||(j===desenhado&&!forcar))return;const img=quadros[j];
     const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
     const FUNDO="#FBF4F2",retrato=cw/ch<.9;
-    let e=Math.min(ch/ih,cw*.68/iw); /* vídeo grande à direita, texto à esquerda */
+    let e=Math.min(ch*1.04/ih,cw*.74/iw); /* vídeo grande à direita, texto à esquerda */
     if(retrato)e=cw/iw*1.12; /* celular em pé: logo em cima, texto embaixo */
     const w=Math.round(iw*e),h=Math.round(ih*e),x0=retrato?(cw-w)/2:cw-w,y0=retrato?(ch-h)*.12:(ch-h)/2;
     ctx.fillStyle=FUNDO;ctx.fillRect(0,0,cw,ch);
@@ -477,8 +477,10 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
     if(!off||off.width!==w||off.height!==h){off=document.createElement("canvas");off.width=w;off.height=h}
     const o=off.getContext("2d");o.globalCompositeOperation="source-over";o.clearRect(0,0,w,h);o.drawImage(img,0,0,w,h);
     o.globalCompositeOperation="destination-in";
-    const mh=o.createLinearGradient(0,0,w,0);mh.addColorStop(0,"rgba(0,0,0,0)");mh.addColorStop(.16,"rgba(0,0,0,1)");mh.addColorStop(retrato?.84:.92,"rgba(0,0,0,1)");mh.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=mh;o.fillRect(0,0,w,h);
-    const mv=o.createLinearGradient(0,0,0,h);mv.addColorStop(0,"rgba(0,0,0,0)");mv.addColorStop(.08,"rgba(0,0,0,1)");mv.addColorStop(.93,"rgba(0,0,0,1)");mv.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=mv;o.fillRect(0,0,w,h);
+    /* curva suave (ease) nas bordas: sem degrau visível */
+    const borda=(g,a0,a1,b0,b1)=>{for(let k=0;k<=8;k++){const t=k/8,v=t*t*(3-2*t);g.addColorStop(a0+(a1-a0)*t,`rgba(0,0,0,${v})`);g.addColorStop(b1-(b1-b0)*t,`rgba(0,0,0,${v})`)}};
+    const mh=o.createLinearGradient(0,0,w,0);borda(mh,0,retrato?.14:.24,retrato?.86:.8,1);o.fillStyle=mh;o.fillRect(0,0,w,h);
+    const mv=o.createLinearGradient(0,0,0,h);borda(mv,0,.14,.88,1);o.fillStyle=mv;o.fillRect(0,0,w,h);
     ctx.drawImage(off,x0,y0);
     desenhado=j}
   const hdr=document.querySelector("header");
