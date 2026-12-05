@@ -223,7 +223,7 @@ section{padding:1.75rem 0}
 }
 
 /* mensagem da abertura na lateral esquerda, fora do vídeo */
-.momento.lado{left:clamp(24px,5vw,80px);right:auto;top:50%;bottom:auto;width:min(30vw,26rem);max-width:none;text-align:left;--x:0;transform:translate(0,calc(-50% + 24px))}
+.momento.lado{left:clamp(24px,5vw,80px);right:auto;top:50%;bottom:auto;width:min(28vw,25rem);z-index:2;max-width:none;text-align:left;--x:0;transform:translate(0,calc(-50% + 24px))}
 .momento.lado.ativo{transform:translate(0,-50%)}
 .lado .painel{text-shadow:none}
 .lado .rotulo{color:var(--ouro);margin-bottom:1rem}
@@ -458,7 +458,7 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   const ctx=canvas.getContext("2d"),total=F.total,padrao=celular?F.mobile:F.desktop;
   const src=i=>padrao.replace("{n}",String(i+1).padStart(4,"0"));
   const quadros=new Array(total),momentos=[...cine.querySelectorAll(".momento")];
-  let alvo=0,atual=0,desenhado=-1;
+  let alvo=0,atual=0,desenhado=-1,off=null;
   const carregar=i=>{if(quadros[i])return quadros[i];const img=new Image();img.decoding="async";img.src=src(i);
     img.onload=()=>{if(Math.round(atual)===i||desenhado===-1)desenhar(i,true)};return(quadros[i]=img)};
   carregar(0);
@@ -469,14 +469,17 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   function desenhar(i,forcar){const j=proximo(i);if(j<0||(j===desenhado&&!forcar))return;const img=quadros[j];
     const cw=canvas.width,ch=canvas.height,iw=img.naturalWidth,ih=img.naturalHeight;
     const FUNDO="#FBF4F2",retrato=cw/ch<.9;
-    let e=Math.min(ch*.84/ih,cw*.6/iw); /* vídeo à direita, texto à esquerda */
+    let e=Math.min(ch/ih,cw*.68/iw); /* vídeo grande à direita, texto à esquerda */
     if(retrato)e=cw/iw*1.12; /* celular em pé: logo em cima, texto embaixo */
-    const w=iw*e,h=ih*e,x0=retrato?(cw-w)/2:cw-w-cw*.04,y0=retrato?(ch-h)*.12:(ch-h)/2;
-    ctx.fillStyle=FUNDO;ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,x0,y0,w,h);
-    const fundir=(x,y,x2,y2,ww,hh)=>{const g=ctx.createLinearGradient(x,y,x2,y2);g.addColorStop(0,FUNDO);g.addColorStop(1,"rgba(251,244,242,0)");ctx.fillStyle=g;ctx.fillRect(Math.min(x,x2),Math.min(y,y2),ww,hh)};
-    const fy=Math.min(h*.2,130*(devicePixelRatio||1)),fx=Math.min(w*.16,160*(devicePixelRatio||1));
-    if(true){fundir(0,y0,0,y0+fy,cw,fy);fundir(0,y0+h,0,y0+h-fy,cw,fy)}
-    if(true){fundir(x0,0,x0+fx,0,fx,ch);fundir(x0+w,0,x0+w-fx,0,fx,ch)}
+    const w=Math.round(iw*e),h=Math.round(ih*e),x0=retrato?(cw-w)/2:cw-w,y0=retrato?(ch-h)*.12:(ch-h)/2;
+    ctx.fillStyle=FUNDO;ctx.fillRect(0,0,cw,ch);
+    /* bordas do vídeo somem no fundo por máscara suave (sem faixas nem linhas) */
+    if(!off||off.width!==w||off.height!==h){off=document.createElement("canvas");off.width=w;off.height=h}
+    const o=off.getContext("2d");o.globalCompositeOperation="source-over";o.clearRect(0,0,w,h);o.drawImage(img,0,0,w,h);
+    o.globalCompositeOperation="destination-in";
+    const mh=o.createLinearGradient(0,0,w,0);mh.addColorStop(0,"rgba(0,0,0,0)");mh.addColorStop(.16,"rgba(0,0,0,1)");mh.addColorStop(retrato?.84:.92,"rgba(0,0,0,1)");mh.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=mh;o.fillRect(0,0,w,h);
+    const mv=o.createLinearGradient(0,0,0,h);mv.addColorStop(0,"rgba(0,0,0,0)");mv.addColorStop(.08,"rgba(0,0,0,1)");mv.addColorStop(.93,"rgba(0,0,0,1)");mv.addColorStop(1,"rgba(0,0,0,0)");o.fillStyle=mv;o.fillRect(0,0,w,h);
+    ctx.drawImage(off,x0,y0);
     desenhado=j}
   const hdr=document.querySelector("header");
   const ajustar=()=>{document.documentElement.style.setProperty("--hdr",hdr.offsetHeight+"px");const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(canvas.clientWidth*dpr);
