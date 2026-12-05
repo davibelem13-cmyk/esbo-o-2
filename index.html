@@ -230,7 +230,23 @@ section{padding:1.75rem 0}
 .lado h1{font-size:clamp(2rem,3.3vw,3.1rem);line-height:1.08;color:var(--ink);margin:0 0 1rem}
 .lado p{color:var(--mu)!important;font-size:1.05rem;margin:0 0 1.6rem!important}
 .cine{background:var(--bg)!important}
-@media (max-width:760px){.momento.lado{left:20px;right:20px;width:auto;top:auto;bottom:5%;transform:translate(0,24px)}.momento.lado.ativo{transform:none}.lado h1{font-size:1.7rem;margin-bottom:.6rem}.lado p{font-size:.95rem;margin-bottom:1rem!important}}
+@media (max-width:760px){.momento.lado{left:20px;right:20px;width:auto;top:55%;bottom:auto;transform:translate(0,24px)}.momento.lado.ativo{transform:none}.lado h1{font-size:1.7rem;margin-bottom:.6rem}.lado p{font-size:.95rem;margin-bottom:1rem!important}}
+
+/* cabeçalho mais baixo (computador e celular) */
+.top{font-size:.74rem;padding:.25rem 1rem;letter-spacing:.03em}
+.hd{padding:.45rem 1.25rem;gap:.75rem}
+.logo img{height:40px}
+.sr input{padding:.42rem .9rem;font-size:.88rem}
+.ib{padding:.35rem;font-size:1.1rem}
+.nv{padding:.3rem 1.25rem .4rem;gap:1rem;font-size:.88rem}
+@media (max-width:640px){
+.top{font-size:.66rem;padding:.2rem .6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd{padding:.4rem .9rem;gap:.4rem .6rem}
+.logo{gap:.4rem}.logo img{height:30px}.logo span{font-size:.92rem;letter-spacing:.16em}.logo small{font-size:.52rem;letter-spacing:.34em}
+.sr input{padding:.34rem .8rem;font-size:.82rem}
+.ib{font-size:1rem;padding:.3rem}
+.nv{padding:.25rem .9rem .35rem;font-size:.8rem;gap:.85rem}
+}
 </style>
 </head>
 <body>
@@ -455,7 +471,7 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
   if(!cine||!canvas)return;
   const reduzir=false; /* a rolagem é do usuário: roda mesmo com "reduzir movimento" ligado */
   const celular=matchMedia("(max-width: 760px)").matches;
-  const ctx=canvas.getContext("2d"),total=F.total,padrao=celular?F.mobile:F.desktop;
+  const ctx=canvas.getContext("2d",{alpha:false}),total=F.total,padrao=celular?F.mobile:F.desktop;
   const src=i=>padrao.replace("{n}",String(i+1).padStart(4,"0"));
   const quadros=new Array(total),momentos=[...cine.querySelectorAll(".momento")];
   let alvo=0,atual=0,desenhado=-1,off=null;
@@ -471,8 +487,8 @@ document.querySelectorAll('a[href="#prod"]').forEach(a=>a.addEventListener("clic
     const FUNDO="#FBF4F2",retrato=cw/ch<.9;
     let e=Math.min(ch*1.04/ih,cw*.74/iw); /* vídeo grande à direita, texto à esquerda */
     if(retrato)e=cw/iw*1.12; /* celular em pé: logo em cima, texto embaixo */
-    const w=Math.round(iw*e),h=Math.round(ih*e),x0=retrato?(cw-w)/2:cw-w,y0=retrato?(ch-h)*.12:(ch-h)/2;
-    ctx.fillStyle=FUNDO;ctx.fillRect(0,0,cw,ch);
+    const w=Math.round(iw*e),h=Math.round(ih*e),x0=retrato?(cw-w)/2:cw-w,y0=retrato?(ch-h)*.24:(ch-h)/2;
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.fillStyle=FUNDO;ctx.fillRect(0,0,cw,ch);
     /* bordas do vídeo somem no fundo por máscara suave (sem faixas nem linhas) */
     if(!off||off.width!==w||off.height!==h){off=document.createElement("canvas");off.width=w;off.height=h}
     const o=off.getContext("2d");o.globalCompositeOperation="source-over";o.clearRect(0,0,w,h);o.drawImage(img,0,0,w,h);
