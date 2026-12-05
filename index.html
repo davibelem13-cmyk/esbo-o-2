@@ -255,14 +255,14 @@ section{padding:1.75rem 0}
 
 /* onde estamos: mapa que abre o Google Maps */
 .loja{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--ln)}
-.loja .w{display:grid;grid-template-columns:1fr minmax(0,480px);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.loja .w{display:grid;grid-template-columns:1fr minmax(0,380px);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
 .loja .rotulo{color:#8A5A1E}.loja h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
 .loja .end{color:var(--mu);font-size:1.05rem;margin:0 0 1.4rem;white-space:pre-line}
-.mapa{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;background:#F1E2DF;box-shadow:0 18px 40px -22px rgb(74 34 41/.45)}
-.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.85)}
+.mapa{position:relative;display:block;width:100%;aspect-ratio:4/3;border:1px solid #EBD6D3;border-radius:1.25rem;overflow:hidden;background:#F1E2DF;box-shadow:0 18px 40px -22px rgb(74 34 41/.45)}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mapa .pino{position:absolute;left:1rem;bottom:1rem;z-index:2;background:var(--rosa);color:#fff;font-size:.82rem;padding:.45rem .9rem;border-radius:99px}
 .mapa:hover{transform:translateY(-3px)}.mapa{transition:transform .4s}
-@media (max-width:760px){.loja .w{grid-template-columns:1fr}.mapa{width:85%;margin-inline:auto}}
+@media (max-width:760px){.loja .w{grid-template-columns:1fr}.mapa{width:78%;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -332,7 +332,18 @@ section{padding:1.75rem 0}
 <main class="w"><section><div class="sh"><h2>Andresa Lima no Instagram</h2></div><div class="ig" id="ig"></div></section></main>
 <section class="loja" id="loja" hidden aria-label="Onde estamos"><div class="w">
   <div><span class="rotulo">Onde estamos</span><h2>Venha conhecer a loja</h2><p class="end" id="endTxt"></p><a class="btn" id="endBtn" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
-  <a class="mapa" id="mapa" target="_blank" rel="noopener" aria-label="Abrir o endereço no Google Maps"><span class="pino">&#9679; Toque para abrir no Maps</span></a>
+  <a class="mapa" id="mapa" target="_blank" rel="noopener" aria-label="Abrir a localização da loja no Google Maps"><svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBEFEC"/><stop offset="1" stop-color="#F2DAD6"/></linearGradient><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3C675"/><stop offset="1" stop-color="#B8893A"/></linearGradient><filter id="sd" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#4A2229" flood-opacity=".28"/></filter></defs>
+<rect width="400" height="300" fill="url(#mg)"/>
+<g fill="#EBCBC6" opacity=".7"><rect x="24" y="24" width="88" height="60" rx="8"/><rect x="136" y="24" width="96" height="60" rx="8"/><rect x="256" y="24" width="120" height="60" rx="8"/><rect x="24" y="108" width="88" height="84" rx="8"/><rect x="256" y="108" width="54" height="84" rx="8"/><rect x="330" y="108" width="46" height="84" rx="8"/><rect x="24" y="216" width="88" height="60" rx="8"/><rect x="136" y="216" width="96" height="60" rx="8"/><rect x="256" y="216" width="120" height="60" rx="8"/></g>
+<rect x="140" y="112" width="88" height="76" rx="10" fill="#E3D3B4" opacity=".55"/>
+<g stroke="#FFFFFF" stroke-linecap="round"><path d="M0 96H400M0 204H400" stroke-width="14"/><path d="M124 0V300M244 0V300" stroke-width="14"/><path d="M320 96V204" stroke-width="8"/><path d="M-20 300L130 150" stroke-width="10" opacity=".9"/></g>
+<g stroke="#E7C9C4" stroke-width="1.2" stroke-dasharray="6 7"><path d="M0 96H400M0 204H400M124 0V300M244 0V300"/></g>
+<path d="M60 262 C 110 230, 150 220, 184 172" fill="none" stroke="#9C4D59" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="184" cy="150" r="34" fill="#9C4D59" opacity=".12"/>
+<g filter="url(#sd)"><path d="M184 168c-14-16-26-27-26-42a26 26 0 0 1 52 0c0 15-12 26-26 42z" fill="url(#og)"/><circle cx="184" cy="126" r="17" fill="#FBF4F2"/></g>
+<text x="184" y="132" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" font-weight="600" fill="#9C4D59">AL</text>
+<g transform="translate(206 186)"><rect width="128" height="30" rx="15" fill="#FFFFFF" opacity=".92"/><text x="64" y="20" text-anchor="middle" font-family="Jost,system-ui,sans-serif" font-size="11.5" letter-spacing="1.5" fill="#4A2229">ANDRESA LIMA CLOSET</text></g>
+</svg><span class="pino">Abrir no Maps</span></a>
 </div></section>
 <footer><div class="w"><span>© 2026 Andresa Lima Closet. Moda feminina com carinho.</span><span>Compra segura · Pix · Cartão</span></div></footer>
 
@@ -550,7 +561,6 @@ const url="https://www.google.com/maps/search/?api=1&query="+q;
 const t=document.getElementById("endTxt");if(ENDERECO.trim())t.textContent=ENDERECO;else t.textContent="Toque no mapa para ver a localização e traçar a rota até a loja.";
 document.getElementById("endBtn").href=url;document.getElementById("endBtn").textContent="Como chegar";
 const m=document.getElementById("mapa");m.href=url;
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement("iframe");f.title="Mapa da loja";f.loading="lazy";f.tabIndex=-1;f.src="https://maps.google.com/maps?q="+q+"&z=17&output=embed";m.prepend(f)}},{rootMargin:"400px"});io.observe(m);
 document.getElementById("loja").hidden=false})();
 </script>
 </body>
